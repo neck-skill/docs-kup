@@ -52,6 +52,23 @@ docs/
 └── reference/              ← ความรู้ภายนอกที่ใช้อ้างอิง ไม่ใช่ของระบบนี้
 ```
 
+### repo ที่ใช้ LLM Wiki
+
+ถ้า repo มี `wiki/index.md` ให้ใช้ `wiki/` ห้ามสร้าง `docs/` ขึ้นมาใหม่ ทุก path ในสกิลนี้เทียบตามตาราง และทำตามกฎ wiki ใน CLAUDE.md ของ repo นั้น
+
+| โครง docs | โครง wiki |
+|---|---|
+| `docs/README.md` | `wiki/index.md` |
+| `docs/architecture/` | `wiki/system/` |
+| `docs/backend/README.md`, `docs/frontend/README.md` | `wiki/process/backend.md`, `wiki/process/frontend.md` |
+| `docs/frontend/DESIGN.md` | `wiki/system/DESIGN.md` |
+| `docs/ci-cd.md`, `docs/ops/` | `wiki/process/` |
+| `docs/ops/incidents.md` | `wiki/knowledge/incidents.md` |
+| `docs/reference/` | `raw/reference/` (อ่านอย่างเดียว) |
+| อื่น ๆ ใน `docs/` | `wiki/` ชื่อเดิม |
+
+เพิ่มหรือย้ายหน้าแล้วแก้ `wiki/index.md` และต่อท้าย `wiki/log.md` หนึ่งบรรทัด (log นี้จดการเปลี่ยนแปลงของ wiki ไม่ใช่ log รายวันของงาน)
+
 **ไม่ทำ log รายวันใน repo** (เช่น `docs/daily/`) เพราะซ้ำกับ git log และตัวติดตามงาน และถ้าหลาย session เขียนวันเดียวกันจะ conflict ตอน merge
 ถ้าต้องการบันทึกงานรายวัน ให้ใช้ worklog นอก repo (skill weekly-kup) แทน ถ้าผู้ใช้ขอโครงที่มี daily/ ให้บอกเหตุผลนี้แล้วถามด้วย AskUserQuestion ก่อน
 
